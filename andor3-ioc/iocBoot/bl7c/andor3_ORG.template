@@ -123,9 +123,10 @@ record(ai, "$(P)$(R)FrameRate_RBV")
    field(SCAN, "I/O Intr")
 }
 
+# No PINI, unlike upstream: BL7C's C build has no A3_PREAMP_GAIN, so its IOC
+# never writes the camera's gain at boot.
 record(mbbo, "$(P)$(R)PreAmpGain")
 {
-   field(PINI, "YES")
    field(DTYP, "asynInt32")
    field(OUT,  "@asyn($(PORT),$(ADDR),$(TIMEOUT))A3_PREAMP_GAIN")
 }

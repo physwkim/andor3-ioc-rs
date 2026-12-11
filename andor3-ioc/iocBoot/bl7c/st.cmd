@@ -32,7 +32,8 @@ andor3Config("$(PORT)", "$(CAMERA)", 0, 0, 0, 0, 10)
 dbLoadRecords("$(ADCORE)/db/ADBase.template","P=$(PREFIX),R=cam1:,PORT=$(PORT),ADDR=0,TIMEOUT=1")
 dbLoadRecords("$(ADCORE)/db/NDFile.template","P=$(PREFIX),R=cam1:,PORT=$(PORT),ADDR=0,TIMEOUT=1")
 # Upstream ADAndor3 ec39669's andor3.template, as C loads it: no iStar
-# gate and MCP records, PreAmpGain rather than the site's GainMode.
+# gate and MCP records, PreAmpGain rather than the site's GainMode, and
+# PreAmpGain not processed at init.
 dbLoadRecords("$(TOP)/iocBoot/$(IOC)/andor3_ORG.template",   "P=$(PREFIX),R=cam1:,PORT=$(PORT),ADDR=0,TIMEOUT=1")
 
 # Create a standard arrays plugin
