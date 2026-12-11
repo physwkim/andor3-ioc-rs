@@ -1,0 +1,5 @@
+/target
+
+# autosave state written at runtime by create_monitor_set
+/andor3-ioc/autosave/*
+!/andor3-ioc/autosave/README
