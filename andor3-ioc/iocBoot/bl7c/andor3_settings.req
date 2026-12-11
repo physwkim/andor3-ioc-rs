@@ -1,0 +1,14 @@
+$(P)$(R)AcquireTime
+$(P)$(R)AcquirePeriod
+$(P)$(R)FrameRate
+$(P)$(R)ReadoutRate
+$(P)$(R)Overlap
+$(P)$(R)NoiseFilter
+$(P)$(R)PixelEncoding
+$(P)$(R)A3Binning
+$(P)$(R)A3ShutterMode
+$(P)$(R)SensorCooling
+$(P)$(R)TempControl
+$(P)$(R)FanSpeed
+file "ADBase_settings.req", P=$(P), R=$(R)
+
