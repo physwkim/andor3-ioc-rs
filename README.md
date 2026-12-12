@@ -111,6 +111,90 @@ CAMERA=SFT-1000 cargo run -p andor3-ioc -- andor3-ioc/st.cmd
   on every NumImages write, which the SDK refuses in Continuous mode, and a
   Fixed run after that waits for frames the camera never sends.
 
+## BL7C deployment
+
+`andor3-ioc/iocBoot/bl7c/` replaces BL7C's C Zyla IOC
+(`iocBoot/iocAndor3`): the same PV prefix `BL7C:Zyla:`, the same procServ
+name `Zyla` on console port 20099, and start scripts of the same names.
+
+**Build on the BL7C host.** A release binary built on Ubuntu 24.04 needs
+glibc 2.34 (`objdump -T`: `__libc_start_main` and the pthread calls at
+`GLIBC_2.34`; its two `GLIBC_2.39` symbols are weak) and does not load on
+an older one. The C IOC's binary was built with Ubuntu 20.04's GCC 9.3
+(its `.comment`), whose glibc is 2.31; `ldd --version` on the host tells.
+The binary also carries build-machine paths: `$(ADCORE)`, `$(AUTOSAVE)`
+and `$(CALC)`, which st.cmd loads records and request files from, point
+into the cargo registry it was built from, and its rpath into the SDK it
+linked. Build it on the host, with the SDK where the C IOC finds it (its
+`runProcServ_Zyla.sh` puts `/usr/local/lib` on `LD_LIBRARY_PATH`):
+
+```sh
+ANDOR_SDK3_ROOT=/usr/local cargo build --release -p andor3-ioc
+```
+
+This needs the toolchain `rust-toolchain.toml` names (rustup installs it)
+and access to crates.io. The binary then needs `libatcore.so.3`, found
+through its rpath, and the system's libc, libm and libgcc_s (libatcore
+brings libstdc++, libpthread and libdl), so the scripts set no
+`LD_LIBRARY_PATH`. `runProcServ_Zyla.sh` runs `target/release/andor3-ioc`
+of this checkout (`IOC_BIN` at its top); every script takes the boot
+directory from where it sits, and `start_zyla` points st.cmd's `$(TOP)`
+at the checkout holding it rather than the one the binary was built in.
+
+**Settings.** Stop the C IOC (`exit`, then `^Q`, at `telnet localhost
+20099`) and copy its last autosave file here before the first start:
+
+```sh
+cp /usr/local/epics/synApps/support/areaDetector-R3-11/ADAndor3_Zyla/iocs/andor3IOC/iocBoot/iocAndor3/autosave/auto_settings_zyla.sav \
+   andor3-ioc/iocBoot/bl7c/autosave/
+```
+
+The IOC restores from that file, so it boots with the C IOC's last
+settings (exposure, AOI, plugin chain, file paths and names) instead of
+the templates' defaults; copied after the C IOC stopped, the file holds
+its final state. From then on the IOC saves there every 30 s and leaves
+the C IOC's file as it was.
+
+**File path.** TIFF1 and HDF1 restore a `FilePath` under `/SSD/db` (the C
+file has `/SSD/db/2026/12/11/`). `/SSD/db` must exist and be writable by
+the IOC's user; without it `FilePathExists_RBV` reads No and the plugins
+cannot write there.
+
+**Start, console, stop.**
+
+```sh
+cd andor3-ioc/iocBoot/bl7c
+./manualStartZylaIOC       # MEDM's Andor3.adl, then runProcServ_Zyla.sh
+./runProcServ_Zyla.sh      # the IOC alone
+telnet localhost 20099     # the IOC console; Ctrl-] and quit leave it
+./restartZylaIOC
+```
+
+`runProcServ_Zyla.sh` refuses while this IOC or the C IOC runs under the
+same user (process `andor3-ioc` or `start_zyla`), waits up to 90 s for a
+Zyla on USB (`lsusb`, 10 tries), and starts procServ with
+`--noautorestart`, since the IOC exits when its camera is lost. At the
+console `exit` stops the IOC and procServ stays: `^R` or `^X` starts the
+IOC again, `^Q` quits procServ and frees the port. procServ waits the same
+way after the IOC exits on its own. While procServ holds port 20099,
+`runProcServ_Zyla.sh` fails with procServ's "Caught an exception creating
+the initial control telnet port".
+
+`restartZylaIOC` sends `exit` and Ctrl-C to the console, kills procServ
+and runs `manualStartZylaIOC`, as C's does, with one deliberate
+difference. C's kills with `-9` the PID in `pid.txt`, which its
+`runProcServ_Zyla.sh` does not ask procServ to write (no `--pidfile`;
+procServ writes one only when `PROCSERV_PID` is set in its environment),
+so the PID can be left from an earlier run and name an unrelated process.
+Here `runProcServ_Zyla.sh` has procServ write `pid.txt` into the boot
+directory, and `restartZylaIOC` kills that PID only while it is still a
+procServ running this directory's `start_zyla`.
+
+**Back to the C IOC.** Stop this IOC (`exit`, then `^Q`, at its console)
+and run the C IOC's `runProcServ_Zyla.sh` or `manualStartZylaIOC`; their
+running-IOC check looks for `start_zyla` only and does not see this one.
+Settings changed here stay in `andor3-ioc/iocBoot/bl7c/autosave/`.
+
 ## Tests
 
 ```sh

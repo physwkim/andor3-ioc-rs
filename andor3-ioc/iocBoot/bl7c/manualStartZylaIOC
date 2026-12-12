@@ -1,0 +1,11 @@
+#!/bin/sh
+# Opens the Andor3 MEDM screen and starts the IOC, as the C IOC's
+# manualStartZylaIOC does.
+
+# Install paths: MEDM and its Andor3 screen (the C IOC's), this boot directory.
+MEDM=/usr/local/epics/extensions/bin/linux-x86_64/medm
+ADL=/usr/local/epics/synApps/support/all_adl/Andor3.adl
+BOOT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+"$MEDM" -x -macro "P=BL7C:Zyla:,R=cam1:" "$ADL" &
+"$BOOT_DIR/runProcServ_Zyla.sh"

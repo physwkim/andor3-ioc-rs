@@ -1,0 +1,23 @@
+#!/bin/sh
+# Restarts the IOC, as the C IOC's restartZylaIOC does.
+
+# Install path: this boot directory.
+BOOT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+tpipe() {
+    sleep 1; echo 'exit'
+    sleep 3; printf '\003\n'
+    sleep 1
+}
+
+tpipe | /usr/bin/telnet localhost 20099
+
+# pid.txt is written by our procServ, but a PID left there by one that died
+# may since name another process: kill it only if it is still our procServ.
+PID=$(cat "$BOOT_DIR/pid.txt" 2>/dev/null)
+if [ -n "$PID" ] && [ "$(cat "/proc/$PID/comm" 2>/dev/null)" = procServ ] &&
+    tr '\0' '\n' < "/proc/$PID/cmdline" | grep -qxF "$BOOT_DIR/start_zyla"; then
+    kill -9 "$PID"
+fi
+
+"$BOOT_DIR/manualStartZylaIOC"

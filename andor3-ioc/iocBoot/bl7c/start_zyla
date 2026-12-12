@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run by procServ from runProcServ_Zyla.sh, which sets IOC_BIN.
+cd "$(dirname "$0")" || exit 1
+# st.cmd's $(TOP) is $(ADANDOR3), the build tree compiled into the binary
+# unless set: point it at the tree of this boot directory, so the IOC reads
+# these files and keeps its autosave state here.
+ADANDOR3=$(cd ../.. && pwd) || exit 1
+export ADANDOR3
+exec "${IOC_BIN:?start the IOC with runProcServ_Zyla.sh}" st.cmd
