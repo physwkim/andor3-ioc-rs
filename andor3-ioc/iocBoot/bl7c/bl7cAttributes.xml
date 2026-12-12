@@ -4,18 +4,18 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../../ADCore/XML_schema/NDAttributes.xsd"
     >
-    <Attribute name="AcquireTime"         type="EPICS_PV" source="13SIM1:cam1:AcquireTime"      dbrtype="DBR_NATIVE"  description="Camera acquire time"/>
+    <Attribute name="AcquireTime"         type="EPICS_PV" source="BL7C:Zyla:cam1:AcquireTime_RBV" dbrtype="DBR_NATIVE"  description="Camera acquire time"/>
     <Attribute name="ImageCounter"        type="PARAM"    source="ARRAY_COUNTER"                datatype="INT"        description="Image counter"/>
     <Attribute name="MaxSizeX"            type="PARAM"    source="MAX_SIZE_X"                   datatype="INT"        description="Detector X size"/>
     <Attribute name="MaxSizeY"            type="PARAM"    source="MAX_SIZE_Y"                   datatype="INT"        description="Detector Y size"/>
     <Attribute name="CameraModel"         type="PARAM"    source="MODEL"                        datatype="STRING"     description="Camera model"/>
     <Attribute name="AttributesFileParam"  type="PARAM"   source="ND_ATTRIBUTES_FILE"            datatype="STRING"     description="Attributes file param"/>
-    <Attribute name="AttributesFileNative" type="EPICS_PV" source="13SIM1:cam1:NDAttributesFile" dbrtype="DBR_NATIVE" description="Attributes file native"/>
-    <Attribute name="AttributesFileString" type="EPICS_PV" source="13SIM1:cam1:NDAttributesFile" dbrtype="DBR_STRING" description="Attributes file string"/>
+    <Attribute name="AttributesFileNative" type="EPICS_PV" source="BL7C:Zyla:cam1:NDAttributesFile" dbrtype="DBR_NATIVE" description="Attributes file native"/>
+    <Attribute name="AttributesFileString" type="EPICS_PV" source="BL7C:Zyla:cam1:NDAttributesFile" dbrtype="DBR_STRING" description="Attributes file string"/>
     <Attribute name="CameraManufacturer"  type="PARAM"    source="MANUFACTURER"                 datatype="STRING"     description="Camera manufacturer"/>
     <Attribute name="SampleRotation"      type="EPICS_PV" source="BL7C:m44.RBV"                 dbrtype="DBR_NATIVE"  description="Sample Rotation in degree"/>
     <Attribute name="LaminoRotation"      type="EPICS_PV" source="BL7C:m80.RBV"                 dbrtype="DBR_DOUBLE"  description="CL rotation stage in degree"/>
     <Attribute name="InterferometerX"     type="EPICS_PV" source="BL7C:userArrayCalc1.VAL"      dbrtype="DBR_NATIVE"  description="InterferometerX"/>
-    <Attribute name="BeamCurrent"         type="EPICS_PV" source="G:BEAMCURRENT"      dbrtype="DBR_NATIVE"  description="InterferometerX"/>
+    <Attribute name="BeamCurrent"         type="EPICS_PV" source="G:BEAMCURRENT"      dbrtype="DBR_NATIVE"  description="Beam current"/>
 </Attributes>
 
