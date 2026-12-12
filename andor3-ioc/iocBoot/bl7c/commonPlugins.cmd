@@ -164,6 +164,11 @@ dbLoadRecords("NDCodec.template", "P=$(PREFIX), R=Codec2:, PORT=CODEC2, ADDR=0, 
 NDBadPixelConfigure("BADPIX1", $(QSIZE), 0, "$(PORT)", 0, 0, 0, 0, 0, 5)
 dbLoadRecords("NDBadPixel.template", "P=$(PREFIX), R=BadPix1:, PORT=BADPIX1, ADDR=0, TIMEOUT=1, NDARRAY_PORT=$(PORT)")
 
+# Create a PVA plugin, fed the rotated image image1 shows. ENABLED=1 holds
+# until autosave has saved Pva1 (auto_settings_zyla.req), then the save wins.
+NDPvaConfigure("PVA1", $(QSIZE), 0, "TRANS1", 0, "$(PREFIX)Pva1:Image", 0, 0, 0)
+dbLoadRecords("NDPva.template",  "P=$(PREFIX),R=Pva1:, PORT=PVA1,ADDR=0,TIMEOUT=1,NDARRAY_PORT=TRANS1,ENABLED=1")
+
 set_requestfile_path("./")
 set_requestfile_path("$(ADCORE)/db")
 set_requestfile_path("$(ADCORE)/iocBoot")
