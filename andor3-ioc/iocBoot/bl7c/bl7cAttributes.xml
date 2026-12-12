@@ -14,6 +14,7 @@
     <Attribute name="AttributesFileString" type="EPICS_PV" source="13SIM1:cam1:NDAttributesFile" dbrtype="DBR_STRING" description="Attributes file string"/>
     <Attribute name="CameraManufacturer"  type="PARAM"    source="MANUFACTURER"                 datatype="STRING"     description="Camera manufacturer"/>
     <Attribute name="SampleRotation"      type="EPICS_PV" source="BL7C:m44.RBV"                 dbrtype="DBR_NATIVE"  description="Sample Rotation in degree"/>
+    <Attribute name="LaminoRotation"      type="EPICS_PV" source="BL7C:m80.RBV"                 dbrtype="DBR_DOUBLE"  description="CL rotation stage in degree"/>
     <Attribute name="InterferometerX"     type="EPICS_PV" source="BL7C:userArrayCalc1.VAL"      dbrtype="DBR_NATIVE"  description="InterferometerX"/>
     <Attribute name="BeamCurrent"         type="EPICS_PV" source="G:BEAMCURRENT"      dbrtype="DBR_NATIVE"  description="InterferometerX"/>
 </Attributes>
