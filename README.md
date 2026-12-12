@@ -5,7 +5,7 @@ through the Andor SDK3, called directly through hand-declared bindings to
 `atcore`. A Rust port of
 [ADAndor3](https://github.com/areaDetector/ADAndor3) master 8d250fd
 (`andor3App/src/andor3.cpp`), built on
-[epics-rs](https://github.com/epics-rs/epics-rs) 0.37.0.
+[epics-rs](https://github.com/epics-rs/epics-rs) 0.38.0.
 
 - `ad-andor3/`: the driver crate.
 - `andor3-ioc/`: the IOC binary (CA + PVA), its `st.cmd`, records and

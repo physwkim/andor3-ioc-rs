@@ -5,8 +5,8 @@ members = ["ad-andor3", "andor3-ioc"]
 [workspace.dependencies]
 # The epics-rs release the driver and IOC are tested on; Cargo.lock pins the
 # exact patch releases.
-epics-rs = "0.37.0"
-asyn-rs = "0.37.0"
-epics-libcom-rs = "0.37.0"
-ad-core-rs = "0.37.0"
-ad-plugins-rs = "0.37.0"
+epics-rs = "0.38.0"
+asyn-rs = "0.38.0"
+epics-libcom-rs = "0.38.0"
+ad-core-rs = "0.38.0"
+ad-plugins-rs = "0.38.0"
